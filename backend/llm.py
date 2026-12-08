@@ -16,10 +16,13 @@ from agent_guard import (
     redact_sensitive_content
 )
 
-
 load_dotenv(Path(__file__).with_name(".env"))
 
-PRIMARY_MODEL = "gemini-2.5-flash"
+PRIMARY_MODEL = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-2.5-flash-lite"
+).strip()
+
 MAX_ATTEMPTS = 3
 REQUEST_TIMEOUT = 60
 
@@ -53,6 +56,28 @@ def classify_error(error):
         return "RATE_LIMIT"
 
     if any(x in message for x in [
+        "404",
+        "NOT_FOUND",
+        "MODEL NOT FOUND",
+        "IS NOT FOUND"
+    ]):
+        return "MODEL_NOT_FOUND"
+
+    if any(x in message for x in [
+        "403",
+        "PERMISSION_DENIED",
+        "PERMISSION DENIED"
+    ]):
+        return "PERMISSION_DENIED"
+
+    if any(x in message for x in [
+        "USER LOCATION",
+        "UNSUPPORTED REGION",
+        "LOCATION IS NOT SUPPORTED"
+    ]):
+        return "REGION_UNSUPPORTED"
+
+    if any(x in message for x in [
         "503",
         "UNAVAILABLE",
         "HIGH DEMAND",
@@ -73,6 +98,18 @@ def classify_error(error):
     ]):
         return "SERVER_ERROR"
 
+    if type(error).__name__ in {
+        "ValidationError",
+        "OutputParserException"
+    }:
+        return "INVALID_AI_RESPONSE"
+
+    if any(x in message for x in [
+        "400",
+        "INVALID_ARGUMENT"
+    ]):
+        return "INVALID_REQUEST"
+
     return "UNKNOWN_ERROR"
 
 
@@ -82,8 +119,60 @@ def is_retryable(error):
         "TIMEOUT",
         "SERVICE_UNAVAILABLE",
         "SERVER_ERROR",
-        "RATE_LIMIT"
+        "RATE_LIMIT",
+        "INVALID_AI_RESPONSE"
     }
+
+
+# ==========================================
+# SAFE DIAGNOSTIC LOGGING
+# ==========================================
+
+def log_error(error, model, category):
+
+    print(
+        f"[Gemini] Model: {model}",
+        flush=True
+    )
+
+    print(
+        f"[Gemini] Error category: {category}",
+        flush=True
+    )
+
+    print(
+        f"[Gemini] Exception type: "
+        f"{type(error).__name__}",
+        flush=True
+    )
+
+    for attribute in ("status_code", "code", "status"):
+
+        value = getattr(error, attribute, None)
+
+        if isinstance(value, int):
+            print(
+                f"[Gemini] {attribute}: {value}",
+                flush=True
+            )
+
+        elif isinstance(value, str) and value in {
+            "NOT_FOUND",
+            "INVALID_ARGUMENT",
+            "PERMISSION_DENIED",
+            "UNAUTHENTICATED",
+            "RESOURCE_EXHAUSTED",
+            "UNAVAILABLE",
+            "INTERNAL",
+            "DEADLINE_EXCEEDED"
+        }:
+            print(
+                f"[Gemini] {attribute}: {value}",
+                flush=True
+            )
+
+    # Never print raw exceptions, prompts,
+    # API keys or repository contents.
 
 
 # ==========================================
@@ -198,7 +287,10 @@ class ResilientGemini:
     def __init__(self, schema=None):
 
         self.schema = schema
-        self.api_key = os.getenv("GOOGLE_API_KEY")
+
+        self.api_key = os.getenv(
+            "GOOGLE_API_KEY", ""
+        ).strip()
 
         if not self.api_key:
 
@@ -217,7 +309,6 @@ class ResilientGemini:
         client = ChatGoogleGenerativeAI(
             model=model,
             google_api_key=self.api_key,
-            temperature=0.1,
             max_retries=0,
             timeout=REQUEST_TIMEOUT
         )
@@ -238,8 +329,6 @@ class ResilientGemini:
             messages
         )
 
-        client = self.create_client(model)
-
         for attempt in range(
             1,
             MAX_ATTEMPTS + 1
@@ -257,6 +346,8 @@ class ResilientGemini:
                         "max_attempts": MAX_ATTEMPTS
                     }
                 )
+
+                client = self.create_client(model)
 
                 response = await asyncio.wait_for(
                     client.ainvoke(
@@ -292,8 +383,10 @@ class ResilientGemini:
                 category = classify_error(error)
                 retryable = is_retryable(error)
 
-                print(
-                    f"[Gemini] Error category: {category}"
+                log_error(
+                    error,
+                    model,
+                    category
                 )
 
                 emit_event(
