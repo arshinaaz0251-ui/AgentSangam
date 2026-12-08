@@ -16,15 +16,49 @@ from agent_guard import (
     redact_sensitive_content
 )
 
+
 load_dotenv(Path(__file__).with_name(".env"))
 
 PRIMARY_MODEL = os.getenv(
     "GEMINI_MODEL",
-    "gemini-2.5-flash-lite"
+    "gemini-3.5-flash"
 ).strip()
 
 MAX_ATTEMPTS = 3
 REQUEST_TIMEOUT = 60
+
+
+# ==========================================
+# EXCEPTION CHAIN
+# ==========================================
+
+def get_exception_chain(error):
+
+    errors = []
+    visited = set()
+
+    while error is not None:
+
+        if id(error) in visited:
+            break
+
+        visited.add(id(error))
+        errors.append(error)
+
+        error = (
+            error.__cause__
+            or error.__context__
+        )
+
+    return errors
+
+
+def get_error_message(error):
+
+    return " ".join(
+        str(item)
+        for item in get_exception_chain(error)
+    ).upper()
 
 
 # ==========================================
@@ -33,10 +67,18 @@ REQUEST_TIMEOUT = 60
 
 def classify_error(error):
 
-    message = str(error).upper()
+    message = get_error_message(error)
 
     if isinstance(error, TimeoutError):
         return "TIMEOUT"
+
+    if any(x in message for x in [
+        "USER LOCATION",
+        "UNSUPPORTED REGION",
+        "LOCATION IS NOT SUPPORTED",
+        "COUNTRY IS NOT SUPPORTED"
+    ]):
+        return "REGION_UNSUPPORTED"
 
     if any(x in message for x in [
         "API_KEY_INVALID",
@@ -71,13 +113,6 @@ def classify_error(error):
         return "PERMISSION_DENIED"
 
     if any(x in message for x in [
-        "USER LOCATION",
-        "UNSUPPORTED REGION",
-        "LOCATION IS NOT SUPPORTED"
-    ]):
-        return "REGION_UNSUPPORTED"
-
-    if any(x in message for x in [
         "503",
         "UNAVAILABLE",
         "HIGH DEMAND",
@@ -103,6 +138,9 @@ def classify_error(error):
         "OutputParserException"
     }:
         return "INVALID_AI_RESPONSE"
+
+    if "FAILED_PRECONDITION" in message:
+        return "FAILED_PRECONDITION"
 
     if any(x in message for x in [
         "400",
@@ -140,39 +178,106 @@ def log_error(error, model, category):
         flush=True
     )
 
+    allowed_statuses = {
+        "NOT_FOUND",
+        "INVALID_ARGUMENT",
+        "PERMISSION_DENIED",
+        "UNAUTHENTICATED",
+        "RESOURCE_EXHAUSTED",
+        "UNAVAILABLE",
+        "INTERNAL",
+        "DEADLINE_EXCEEDED",
+        "FAILED_PRECONDITION"
+    }
+
+    for index, current_error in enumerate(
+        get_exception_chain(error)
+    ):
+
+        print(
+            f"[Gemini] Exception {index + 1}: "
+            f"{type(current_error).__name__}",
+            flush=True
+        )
+
+        for attribute in (
+            "status_code",
+            "code",
+            "status"
+        ):
+
+            value = getattr(
+                current_error,
+                attribute,
+                None
+            )
+
+            if isinstance(value, int):
+
+                print(
+                    f"[Gemini] {attribute}: {value}",
+                    flush=True
+                )
+
+            elif (
+                isinstance(value, str)
+                and value in allowed_statuses
+            ):
+
+                print(
+                    f"[Gemini] {attribute}: {value}",
+                    flush=True
+                )
+
+    message = get_error_message(error)
+
+    known_phrases = (
+        "USER LOCATION IS NOT SUPPORTED",
+        "USER LOCATION",
+        "UNSUPPORTED REGION",
+        "LOCATION IS NOT SUPPORTED",
+        "COUNTRY IS NOT SUPPORTED",
+        "FAILED_PRECONDITION",
+        "INVALID_ARGUMENT",
+        "PERMISSION_DENIED",
+        "API_KEY_INVALID",
+        "RESOURCE_EXHAUSTED",
+        "MODEL NOT FOUND",
+        "UNAUTHENTICATED",
+        "SERVICE_UNAVAILABLE",
+        "BILLING",
+        "FREE TIER",
+        "API KEY RESTRICTION"
+    )
+
+    matched = False
+
+    for phrase in known_phrases:
+
+        if phrase in message:
+
+            matched = True
+
+            print(
+                f"[Gemini] Provider detail: {phrase}",
+                flush=True
+            )
+
+    if not matched:
+
+        print(
+            "[Gemini] No recognized provider detail.",
+            flush=True
+        )
+
     print(
-        f"[Gemini] Exception type: "
-        f"{type(error).__name__}",
+        "[Gemini] API key configured: "
+        f"{bool(os.getenv('GOOGLE_API_KEY'))}",
         flush=True
     )
 
-    for attribute in ("status_code", "code", "status"):
-
-        value = getattr(error, attribute, None)
-
-        if isinstance(value, int):
-            print(
-                f"[Gemini] {attribute}: {value}",
-                flush=True
-            )
-
-        elif isinstance(value, str) and value in {
-            "NOT_FOUND",
-            "INVALID_ARGUMENT",
-            "PERMISSION_DENIED",
-            "UNAUTHENTICATED",
-            "RESOURCE_EXHAUSTED",
-            "UNAVAILABLE",
-            "INTERNAL",
-            "DEADLINE_EXCEEDED"
-        }:
-            print(
-                f"[Gemini] {attribute}: {value}",
-                flush=True
-            )
-
-    # Never print raw exceptions, prompts,
-    # API keys or repository contents.
+    # Never print raw exceptions, API keys,
+    # prompts or repository contents.
 
 
 # ==========================================
