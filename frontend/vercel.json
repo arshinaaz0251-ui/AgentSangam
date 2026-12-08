@@ -1,0 +1,17 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://agentsangam.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://agentsangam.onrender.com/health"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
