@@ -1,0 +1,155 @@
+/* ========================================
+   AGENTSANGAM - MISSION HISTORY
+   ======================================== */
+
+.as-history-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.as-history-heading svg {
+  color: var(--dash-purple);
+  flex-shrink: 0;
+}
+
+.as-history-heading h1 {
+  margin: 0;
+}
+
+.as-history-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  padding: 18px;
+
+  background: var(--dash-panel);
+  border: 1px solid var(--dash-border);
+  border-radius: 16px;
+}
+
+.as-history-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  flex: 1;
+  min-width: 200px;
+  min-height: 46px;
+
+  padding: 0 14px;
+
+  background: var(--dash-bg);
+  border: 1px solid var(--dash-border);
+  border-radius: 10px;
+
+  color: var(--dash-muted);
+}
+
+.as-history-search:focus-within {
+  border-color: var(--dash-purple);
+  box-shadow: 0 0 0 3px #8b5cf615;
+}
+
+.as-history-search input {
+  width: 100%;
+  min-width: 0;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  color: var(--dash-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.as-history-search input::placeholder {
+  color: var(--dash-muted);
+}
+
+.as-history-toolbar select {
+  min-height: 46px;
+  padding: 0 14px;
+
+  background: var(--dash-bg);
+  color: var(--dash-text);
+
+  border: 1px solid var(--dash-border);
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.as-history-toolbar select:focus-visible {
+  outline: 2px solid var(--dash-purple);
+  outline-offset: 2px;
+}
+
+.as-history-refresh {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  background: #8b5cf610;
+  color: var(--dash-purple);
+
+  border: 1px solid #8b5cf630;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.as-history-refresh:hover {
+  background: #8b5cf625;
+}
+
+.as-history-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.as-history-spinning {
+  animation: as-history-spin 1s linear infinite;
+}
+
+@keyframes as-history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .as-history-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .as-history-search {
+    flex-basis: 100%;
+  }
+
+  .as-history-toolbar select {
+    flex: 1;
+    min-width: 0;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .as-history-spinning {
+    animation: none;
+  }
+
+}

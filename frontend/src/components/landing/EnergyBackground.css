@@ -1,0 +1,381 @@
+
+/* =========================================
+   AGENTSANGAM — CINEMATIC ENERGY SYSTEM
+========================================= */
+
+.energy-background {
+  --mouse-x: 50%;
+  --mouse-y: 40%;
+
+  --energy-purple: rgba(124, 58, 237, 0.65);
+  --energy-violet: rgba(167, 139, 250, 0.45);
+  --energy-cyan: rgba(34, 211, 238, 0.35);
+  --energy-pink: rgba(192, 38, 211, 0.35);
+
+  --energy-particle: #c4b5fd;
+  --energy-cursor: rgba(139, 92, 246, 0.14);
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: var(--bg-primary);
+}
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+:root[data-theme="light"] .energy-background {
+  --energy-purple: rgba(124, 58, 237, 0.28);
+  --energy-violet: rgba(167, 139, 250, 0.32);
+  --energy-cyan: rgba(6, 182, 212, 0.2);
+  --energy-pink: rgba(192, 38, 211, 0.18);
+
+  --energy-particle: #8b5cf6;
+  --energy-cursor: rgba(124, 58, 237, 0.1);
+}
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.energy-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      var(--grid-color) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid-color) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 78%
+  );
+}
+
+/* =========================================
+   AMBIENT LIGHTING
+========================================= */
+
+.energy-ambient {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.energy-ambient-left {
+  width: 500px;
+  height: 500px;
+
+  top: 12%;
+  left: -250px;
+
+  background: var(--energy-purple);
+
+  animation: ambient-drift 12s ease-in-out infinite;
+}
+
+.energy-ambient-right {
+  width: 550px;
+  height: 550px;
+
+  top: 0;
+  right: -280px;
+
+  background: var(--energy-violet);
+
+  animation: ambient-drift 15s ease-in-out infinite reverse;
+}
+
+.energy-ambient-center {
+  width: 600px;
+  height: 450px;
+
+  top: 30%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  background: var(--hero-glow);
+  filter: blur(120px);
+}
+
+/* =========================================
+   ENERGY STREAMS
+========================================= */
+
+.energy-streams {
+  position: absolute;
+
+  width: 48%;
+  height: 350px;
+}
+
+.energy-streams-left {
+  left: -10%;
+  top: 35%;
+}
+
+.energy-streams-right {
+  right: -10%;
+  top: 12%;
+
+  transform: scaleX(-1);
+}
+
+.energy-beam {
+  position: absolute;
+  left: 0;
+
+  display: block;
+
+  height: 20px;
+  border-radius: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--energy-purple) 45%,
+    var(--energy-violet) 85%,
+    transparent
+  );
+
+  box-shadow: 0 0 30px var(--energy-purple);
+
+  animation: beam-flow 7s ease-in-out infinite;
+}
+
+.beam-one {
+  top: 20px;
+  width: 58%;
+  opacity: 0.5;
+}
+
+.beam-two {
+  top: 65px;
+  width: 76%;
+  height: 28px;
+
+  animation-delay: -2s;
+}
+
+.beam-three {
+  top: 112px;
+  width: 92%;
+  height: 16px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--energy-purple),
+    var(--energy-cyan),
+    transparent
+  );
+
+  animation-delay: -4s;
+}
+
+.beam-four {
+  top: 155px;
+  width: 70%;
+  height: 32px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--energy-pink),
+    var(--energy-violet),
+    transparent
+  );
+
+  animation-delay: -1s;
+}
+
+.beam-five {
+  top: 210px;
+  width: 48%;
+  height: 12px;
+
+  opacity: 0.6;
+  animation-delay: -5s;
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+
+.energy-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.energy-particle {
+  position: absolute;
+
+  left: var(--particle-x);
+  top: var(--particle-y);
+
+  width: var(--particle-size);
+  height: var(--particle-size);
+
+  border-radius: 50%;
+  background: var(--energy-particle);
+
+  box-shadow: 0 0 10px var(--energy-particle);
+
+  opacity: 0;
+
+  animation:
+    particle-float
+    var(--particle-duration)
+    ease-in-out
+    var(--particle-delay)
+    infinite;
+}
+
+/* =========================================
+   CURSOR REACTIVE LIGHTING
+========================================= */
+
+.energy-cursor-glow {
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    var(--energy-cursor),
+    transparent 75%
+  );
+}
+
+/* =========================================
+   TEXTURE AND FADE
+========================================= */
+
+.energy-texture {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.12;
+
+  background-image: radial-gradient(
+    var(--text-muted) 0.5px,
+    transparent 0.5px
+  );
+
+  background-size: 5px 5px;
+}
+
+.energy-fade {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    var(--bg-primary) 100%
+  );
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate(60px, 30px) scale(1.12);
+    opacity: 0.9;
+  }
+}
+
+@keyframes beam-flow {
+  0%, 100% {
+    transform: translateX(-25px) scaleX(0.95);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: translateX(40px) scaleX(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translateY(15px);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: translateY(-30px);
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .energy-streams {
+    width: 65%;
+    opacity: 0.5;
+  }
+
+  .energy-ambient {
+    width: 300px;
+    height: 300px;
+    filter: blur(80px);
+  }
+
+  .energy-grid {
+    background-size: 40px 40px;
+  }
+
+  .energy-particle:nth-child(n+20) {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .energy-cursor-glow {
+    display: none;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .energy-ambient,
+  .energy-beam,
+  .energy-particle {
+    animation: none;
+  }
+
+  .energy-particle {
+    opacity: 0.2;
+  }
+
+  .energy-cursor-glow {
+    display: none;
+  }
+}

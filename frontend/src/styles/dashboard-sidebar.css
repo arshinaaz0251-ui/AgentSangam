@@ -1,0 +1,271 @@
+
+/*
+From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/quick-panther-98
+MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+*/
+
+.as-sidebar {
+  --as-accent: #c084fc;
+  --as-accent-glow: #a855f72b;
+  --as-sidebar-bg: #100e1b;
+  --as-sidebar-text: #f5f3ff;
+  --as-sidebar-muted: #a5a0b7;
+  --as-sidebar-border: #ffffff12;
+
+  width: 260px;
+  min-width: 260px;
+  min-height: 100dvh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  background: var(--as-sidebar-bg);
+  color: var(--as-sidebar-text);
+  border-right: 1px solid var(--as-sidebar-border);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode */
+
+[data-theme="light"] .as-sidebar {
+  --as-accent: #7024d8;
+  --as-accent-glow: #8b5cf626;
+  --as-sidebar-bg: #ffffff;
+  --as-sidebar-text: #171326;
+  --as-sidebar-muted: #625b75;
+  --as-sidebar-border: #e6e0f0;
+}
+
+/* Branding */
+
+.as-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--as-sidebar-text);
+  padding: 0 6px;
+}
+
+.as-sidebar-logo {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #7024e8,
+    #a21caf
+  );
+  box-shadow: 0 0 24px #9333ea33;
+}
+
+.as-sidebar-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+
+.as-sidebar-brand-name span {
+  color: var(--as-accent);
+}
+
+.as-sidebar-divider {
+  height: 1px;
+  background: var(--as-sidebar-border);
+  margin: 25px 0;
+}
+
+.as-sidebar-section-title {
+  padding-left: 14px;
+  margin: 0 0 16px;
+  color: var(--as-sidebar-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Navigation */
+
+.as-sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 8px;
+  isolation: isolate;
+}
+
+.as-sidebar-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0 16px;
+  border-radius: 8px;
+  color: var(--as-sidebar-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 0.3s ease-in-out,
+    background 0.3s ease-in-out;
+}
+
+.as-sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.as-sidebar-link:hover {
+  color: var(--as-accent);
+  background: var(--as-accent-glow);
+}
+
+.as-sidebar-link.as-active {
+  color: var(--as-accent);
+  font-weight: 600;
+}
+
+.as-sidebar-link:focus-visible {
+  outline: 2px solid var(--as-accent);
+  outline-offset: -2px;
+}
+
+/* Uiverse animated glowing glider */
+
+.as-sidebar-glider-container {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    transparent 0%,
+    var(--as-sidebar-border) 50%,
+    transparent 100%
+  );
+}
+
+.as-sidebar-glider {
+  position: relative;
+  height: calc(100% / var(--as-total-items));
+  width: 100%;
+
+  background: linear-gradient(
+    0deg,
+    transparent 0%,
+    var(--as-accent) 50%,
+    transparent 100%
+  );
+
+  transform: translateY(
+    calc(var(--as-active-index) * 100%)
+  );
+
+  transition:
+    transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+    opacity 0.3s ease;
+}
+
+.as-sidebar-glider::before {
+  content: "";
+  position: absolute;
+  height: 60%;
+  width: 300%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--as-accent);
+  filter: blur(10px);
+}
+
+.as-sidebar-glider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: 210px;
+
+  background: linear-gradient(
+    90deg,
+    var(--as-accent-glow) 0%,
+    transparent 100%
+  );
+}
+
+/* Bottom branding */
+
+.as-sidebar-bottom {
+  margin-top: auto;
+}
+
+.as-sidebar-tagline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+}
+
+.as-sidebar-tagline svg {
+  color: var(--as-accent);
+  flex-shrink: 0;
+}
+
+.as-sidebar-tagline strong {
+  display: block;
+  font-size: 13px;
+}
+
+.as-sidebar-tagline small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: var(--as-sidebar-muted);
+}
+
+/* Responsive sidebar */
+
+@media (max-width: 900px) {
+  .as-sidebar {
+    width: 76px;
+    min-width: 76px;
+    padding: 20px 10px;
+  }
+
+  .as-sidebar-brand-name,
+  .as-sidebar-section-title,
+  .as-sidebar-link span,
+  .as-sidebar-tagline {
+    display: none;
+  }
+
+  .as-sidebar-brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .as-sidebar-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .as-sidebar-glider::after {
+    width: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-sidebar,
+  .as-sidebar-link,
+  .as-sidebar-glider {
+    transition: none;
+  }
+}

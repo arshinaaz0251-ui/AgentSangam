@@ -1,0 +1,153 @@
+
+/* ========================================
+   AGENTSANGAM — GLOBAL DESIGN SYSTEM
+   Multiple Minds. One Mission.
+======================================== */
+
+:root {
+  /* Brand colours */
+  --brand-primary: #7c3aed;
+  --brand-secondary: #a78bfa;
+  --brand-cyan: #22d3ee;
+  --brand-pink: #c026d3;
+
+  /* Agent identity colours */
+  --agent-planner: #a78bfa;
+  --agent-code: #60a5fa;
+  --agent-security: #fbbf24;
+  --agent-reviewer: #2dd4bf;
+
+  /* Typography */
+  --font-primary: "Inter Variable", "Segoe UI", sans-serif;
+  --font-heading: "Space Grotesk Variable", "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono Variable", Consolas, monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Animation timing */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Layout */
+  --navbar-height: 76px;
+  --sidebar-width: 250px;
+  --container-width: 1440px;
+
+  /* Brand gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #6d28d9,
+    #7c3aed,
+    #a21caf
+  );
+
+  --gradient-energy: linear-gradient(
+    135deg,
+    #7c3aed,
+    #a78bfa,
+    #22d3ee
+  );
+}
+
+/* ========================================
+   DARK THEME — DEFAULT
+======================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-primary: #08080d;
+  --bg-secondary: #0f0d19;
+  --bg-tertiary: #17112b;
+
+  --surface-primary: #13111e;
+  --surface-secondary: #1c1830;
+  --surface-hover: #26203b;
+  --surface-glass: rgba(19, 17, 30, 0.75);
+
+  --text-primary: #f4f4f8;
+  --text-secondary: #b6b3c8;
+  --text-muted: #9390a8;
+
+  --border-primary: rgba(167, 139, 250, 0.15);
+  --border-active: #8b5cf6;
+
+  --accent-text: #c4b5fd;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+  --glow-primary: 0 0 30px rgba(124, 58, 237, 0.35);
+  --glow-cyan: 0 0 25px rgba(34, 211, 238, 0.2);
+
+  --hero-glow: rgba(124, 58, 237, 0.22);
+  --grid-color: rgba(167, 139, 250, 0.05);
+}
+
+/* ========================================
+   LIGHT THEME
+======================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #f8f7fc;
+  --bg-secondary: #f0edf8;
+  --bg-tertiary: #e9e4f5;
+
+  --surface-primary: #ffffff;
+  --surface-secondary: #f3effb;
+  --surface-hover: #eae4f8;
+  --surface-glass: rgba(255, 255, 255, 0.8);
+
+  --text-primary: #171126;
+  --text-secondary: #514b64;
+  --text-muted: #696378;
+
+  --border-primary: rgba(109, 40, 217, 0.15);
+  --border-active: #7c3aed;
+
+  --accent-text: #6d28d9;
+
+  --success: #047857;
+  --warning: #92400e;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+
+  --agent-planner: #6d28d9;
+  --agent-code: #1d4ed8;
+  --agent-security: #92400e;
+  --agent-reviewer: #0f766e;
+
+  --shadow-sm: 0 4px 12px rgba(45, 25, 80, 0.06);
+  --shadow-md: 0 8px 30px rgba(45, 25, 80, 0.1);
+  --shadow-lg: 0 20px 60px rgba(45, 25, 80, 0.14);
+
+  --glow-primary: 0 0 30px rgba(124, 58, 237, 0.15);
+  --glow-cyan: 0 0 25px rgba(34, 211, 238, 0.12);
+
+  --hero-glow: rgba(124, 58, 237, 0.12);
+  --grid-color: rgba(109, 40, 217, 0.05);
+}
